@@ -1,0 +1,27 @@
+# Data 
+data/*
+!data/.gitkeep
+*.parquet
+*.zip
+
+# Spark / Hadoop 
+spark-warehouse/
+metastore_db/
+derby.log
+output/
+models/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# macOS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Kaggle API key
+kaggle.json
