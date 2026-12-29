@@ -23,6 +23,7 @@ services:
     environment:
       SPARK_WORKER_CORES: 2
       SPARK_WORKER_MEMORY: 2g
+      HADOOP_USER_NAME: root
     depends_on:
       - spark-master
 
@@ -38,6 +39,7 @@ services:
     environment:
       SPARK_WORKER_CORES: 2
       SPARK_WORKER_MEMORY: 2g
+      HADOOP_USER_NAME: root
     depends_on:
       - spark-master
 
@@ -88,20 +90,22 @@ services:
       - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
       - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml
 
-  # spark-app:
-  #   image: spark:4.1.4-scala2.13-java17-python3-ubuntu
-  #   container_name: spark-app
-  #   hostname: spark-app
-  #   command: ["sleep", "infinity"]
-  #   volumes:
-  #     - ../src:/opt/app
-  #   depends_on:
-  #     - spark-master
-  #     - spark-worker-1
-  #     - spark-worker-2
-  #     - namenode
-  #     - datanode1
-  #     - datanode2
+  spark-app:
+    image: spark:4.1.4-scala2.13-java17-python3-ubuntu
+    container_name: spark-app
+    hostname: spark-app
+    command: ["sleep", "infinity"]
+    environment:
+      HADOOP_USER_NAME: root
+    volumes:
+      - ../src:/opt/app
+    depends_on:
+      - spark-master
+      - spark-worker-1
+      - spark-worker-2
+      - namenode
+      - datanode1
+      - datanode2
 
 volumes:
   namenode_data:

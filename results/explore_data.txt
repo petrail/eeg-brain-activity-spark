@@ -1,0 +1,129 @@
+
+============================================================
+train.csv - schema
+============================================================
+root
+ |-- eeg_id: long (nullable = true)
+ |-- eeg_sub_id: integer (nullable = true)
+ |-- eeg_label_offset_seconds: double (nullable = true)
+ |-- spectrogram_id: integer (nullable = true)
+ |-- spectrogram_sub_id: integer (nullable = true)
+ |-- spectrogram_label_offset_seconds: double (nullable = true)
+ |-- label_id: long (nullable = true)
+ |-- patient_id: integer (nullable = true)
+ |-- expert_consensus: string (nullable = true)
+ |-- seizure_vote: integer (nullable = true)
+ |-- lpd_vote: integer (nullable = true)
+ |-- gpd_vote: integer (nullable = true)
+ |-- lrda_vote: integer (nullable = true)
+ |-- grda_vote: integer (nullable = true)
+ |-- other_vote: integer (nullable = true)
+ |-- total_votes: integer (nullable = true)
+ |-- agreement: double (nullable = true)
+
+
+============================================================
+Basic counts
+============================================================
+Labeled segments (rows): 106800
+Patients:                1950
+EEG recordings:          17089
+Spectrograms:            11138
+
+============================================================
+Missing values per column
+============================================================
+-RECORD 0-------------------------------
+ eeg_id                           | 0   
+ eeg_sub_id                       | 0   
+ eeg_label_offset_seconds         | 0   
+ spectrogram_id                   | 0   
+ spectrogram_sub_id               | 0   
+ spectrogram_label_offset_seconds | 0   
+ label_id                         | 0   
+ patient_id                       | 0   
+ expert_consensus                 | 0   
+ seizure_vote                     | 0   
+ lpd_vote                         | 0   
+ gpd_vote                         | 0   
+ lrda_vote                        | 0   
+ grda_vote                        | 0   
+ other_vote                       | 0   
+ total_votes                      | 0   
+ agreement                        | 0   
+
+
+============================================================
+Class distribution (expert_consensus)
+============================================================
++----------------+-----+-------+
+|expert_consensus|count|percent|
++----------------+-----+-------+
+|         Seizure|20933|   19.6|
+|            GRDA|18861|   17.7|
+|           Other|18808|   17.6|
+|             GPD|16702|   15.6|
+|            LRDA|16640|   15.6|
+|             LPD|14856|   13.9|
++----------------+-----+-------+
+
+
+============================================================
+Expert votes per segment
+============================================================
++---+---+----+
+|min|max| avg|
++---+---+----+
+|  1| 28|7.26|
++---+---+----+
+
+
+============================================================
+Segments with expert agreement >= 80%
+============================================================
+62468 of 106800 segments
++----------------+-----+
+|expert_consensus|count|
++----------------+-----+
+|         Seizure|18804|
+|            GRDA|13111|
+|           Other|10711|
+|             LPD| 7357|
+|            LRDA| 6399|
+|             GPD| 6086|
++----------------+-----+
+
+
+============================================================
+Segments per patient
+============================================================
++---+----+----+
+|min| max| avg|
++---+----+----+
+|  1|2215|54.8|
++---+----+----+
+
+
+============================================================
+Label offset in EEG recording (seconds)
+============================================================
++---+------+
+|min|   max|
++---+------+
+|0.0|3372.0|
++---+------+
+
+
+============================================================
+train_eegs/
+============================================================
+Parquet files: 17300
+Example file: 4222573799.parquet  ->  10000 rows x 20 columns
+Columns: Fp1, F3, C3, P3, F7, T3, T5, O1, Fz, Cz, Pz, Fp2, F4, C4, P4, F8, T4, T6, O2, EKG
+
+============================================================
+train_spectrograms/
+============================================================
+Parquet files: 11138
+Example file: 1367103025.parquet  ->  324 rows x 401 columns
+Columns: time, LL_0.59, LL_0.78, LL_0.98, LL_1.17, LL_1.37, LL_1.56, LL_1.76, LL_1.95, LL_2.15, LL_2.34, LL_2.54, LL_2.73, LL_2.93, LL_3.13, LL_3.32, LL_3.52, LL_3.71, LL_3.91, LL_4.1, LL_4.3, LL_4.49, LL_4.69, LL_4.88, LL_5.08 ...
